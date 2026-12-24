@@ -655,7 +655,7 @@ abstract class BattleTypedSearch<T extends SearchType> {
 			this.dex = Dex.mod('champions' as ID);
 			format = 'ou' as ID;
 		}
-		if (format.startsWith('vgc')) {
+		if (format.startsWith('vgc') || format.startsWith('deltavgc')) {
 			this.formatType = 'doubles';
 			this.isDoubles = true;
 		}
@@ -894,6 +894,7 @@ abstract class BattleTypedSearch<T extends SearchType> {
 		let genChar = `${gen}`;
 		if (
 			this.format.startsWith('vgc') ||
+			this.format.startsWith('deltavgc') ||
 			this.format.startsWith('bss') ||
 			this.format.startsWith('battlespot') ||
 			this.format.startsWith('battlestadium') ||
@@ -1057,7 +1058,7 @@ class BattlePokemonSearch extends BattleTypedSearch<'pokemon'> {
 		const format = this.format;
 		if (!format) return this.getDefaultResults();
 		const isVGCOrBS = format.startsWith('battlespot') || format.startsWith('bss') ||
-			format.startsWith('battlestadium') || format.startsWith('vgc') || format === '4v4doublesuu';
+			format.startsWith('battlestadium') || format.startsWith('vgc') || format.startsWith('deltavgc') || format === '4v4doublesuu';
 		const isHackmons = format.includes('hackmons') || format.endsWith('bh');
 		let isDoublesOrBS = isVGCOrBS || this.formatType?.includes('doubles');
 		const dex = this.dex;
