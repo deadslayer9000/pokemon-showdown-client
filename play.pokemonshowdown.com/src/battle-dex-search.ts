@@ -655,7 +655,7 @@ abstract class BattleTypedSearch<T extends SearchType> {
 			this.dex = Dex.mod('champions' as ID);
 			format = 'ou' as ID;
 		}
-		if (format.startsWith('vgc')) {
+		if (format.startsWith('vgc') || format.startsWith('deltavgc')) {
 			this.formatType = 'doubles';
 			this.isDoubles = true;
 		}
@@ -894,6 +894,7 @@ abstract class BattleTypedSearch<T extends SearchType> {
 		let genChar = `${gen}`;
 		if (
 			this.format.startsWith('vgc') ||
+			this.format.startsWith('deltavgc') ||
 			this.format.startsWith('bss') ||
 			this.format.startsWith('battlespot') ||
 			this.format.startsWith('battlestadium') ||
@@ -1057,7 +1058,7 @@ class BattlePokemonSearch extends BattleTypedSearch<'pokemon'> {
 		const format = this.format;
 		if (!format) return this.getDefaultResults();
 		const isVGCOrBS = format.startsWith('battlespot') || format.startsWith('bss') ||
-			format.startsWith('battlestadium') || format.startsWith('vgc') || format === '4v4doublesuu';
+			format.startsWith('battlestadium') || format.startsWith('vgc') || format.startsWith('deltavgc') || format === '4v4doublesuu';
 		const isHackmons = format.includes('hackmons') || format.endsWith('bh');
 		let isDoublesOrBS = isVGCOrBS || this.formatType?.includes('doubles');
 		const dex = this.dex;
@@ -1828,7 +1829,7 @@ class BattleMoveSearch extends BattleTypedSearch<'move'> {
 		return !BattleMoveSearch.BAD_STRONG_MOVES.includes(id);
 	}
 	static readonly GOOD_STATUS_MOVES = [
-		'acidarmor', 'agility', 'aromatherapy', 'auroraveil', 'autotomize', 'banefulbunker', 'batonpass', 'bellydrum', 'blazeout', 'biteofwinter', 'bizarreelixir', 'bulkup', 'burningbulwark', 'calmmind', 'chillyreception', 'clangoroussoul', 'coil', 'colddeparture', 'cottonguard', 'courtchange', 'curse', 'defog', 'destinybond', 'detect', 'disable', 'dragondance', 'dragondrive', 'encore', 'enflame', 'extremeevoboost', 'filletaway', 'fluxemission', 'galecocoon', 'geomancy', 'glare', 'haze', 'healbell', 'healingwish', 'healorder', 'heartswap', 'heatsiphon', 'honeclaws', 'infernalshield', 'ironcladguard', 'kingsshield', 'leechseed', 'liftoff', 'lightscreen', 'lovelykiss', 'lunardance', 'magiccoat', 'maxguard', 'memento', 'milkdrink', 'moonlight', 'morningsun', 'nastyplot', 'naturesmadness', 'noretreat', 'obstruct', 'painsplit', 'partingshot', 'perishsong', 'piezoshift', 'protect', 'quiverdance', 'recover', 'reflect', 'reflecttype', 'rest', 'revivalblessing', 'roar', 'rockpolish', 'roost', 'sandbarrier', 'scarletdance', 'scarletblessing', 'seasonalblessing', 'simulate', 'shedtail', 'shellsmash', 'shiftgear', 'shoreup', 'silktrap', 'slackoff', 'sleeppowder', 'sleeptalk', 'softboiled', 'solardance', 'spikes', 'spikyshield', 'spore', 'stealthrock', 'stickyweb', 'streamshift', 'strengthsap', 'substitute', 'switcheroo', 'swordsdance', 'synthesis', 'tailglow', 'tailwind', 'taunt', 'thunderwave', 'tidyup', 'toxic', 'transform', 'trick', 'victorydance', 'whirlwind', 'willowisp', 'wish', 'yawn',
+		'acidarmor', 'agility', 'aromatherapy', 'auroraveil', 'autotomize', 'banefulbunker', 'batonpass', 'bellydrum', 'blazeout', 'biteofwinter', 'bizarreelixir', 'bulkup', 'burningbulwark', 'calmmind', 'chillyreception', 'clangoroussoul', 'coil', 'colddeparture', 'cottonguard', 'courtchange', 'curse', 'defog', 'destinybond', 'detect', 'disable', 'dragondance', 'dragondrive', 'encore', 'enflame', 'extremeevoboost', 'filletaway', 'fluxemission', 'galecocoon', 'geomancy', 'glare', 'haze', 'healbell', 'healingwish', 'healorder', 'heartswap', 'heatsiphon', 'honeclaws', 'infernalshield', 'ironcladguard', 'kingsshield', 'leechseed', 'liftoff', 'lightscreen', 'lovelykiss', 'lunardance', 'magiccoat', 'maxguard', 'memento', 'milkdrink', 'moonlight', 'morningsun', 'nastyplot', 'naturesmadness', 'noretreat', 'obstruct', 'painsplit', 'partingshot', 'perishsong', 'piezoshift', 'protect', 'quiverdance', 'recover', 'reflect', 'reflecttype', 'rest', 'revivalblessing', 'roar', 'rockpolish', 'roost', 'sandbarrier', 'scarletdance', 'scarletblessing', 'seasonalblessing', 'simulate', 'shedtail', 'shellsmash', 'shiftgear', 'shoreup', 'silktrap', 'slackoff', 'snowmirage', 'sleeppowder', 'sleeptalk', 'softboiled', 'solardance', 'spikes', 'spikyshield', 'spore', 'stealthrock', 'stickyweb', 'streamshift', 'strengthsap', 'substitute', 'switcheroo', 'swordsdance', 'synthesis', 'tailglow', 'tailwind', 'taunt', 'thunderwave', 'tidyup', 'toxic', 'transform', 'trick', 'victorydance', 'whirlwind', 'willowisp', 'wish', 'yawn',
 	] as ID[] as readonly ID[];
 	static readonly GOOD_WEAK_MOVES = [
 		'accelerock', 'acrobatics', 'aquacutter', 'avalanche', 'barbaricincision', 'barbbarrage', 'bonemerang', 'bouncybubble', 'bulletpunch', 'buzzybuzz', 'causticflurry', 'ceaselessedge', 'chillingsilence', 'circlethrow', 'clearsmog', 'cogniblast', 'corruption', 'cryorbrush', 'divinevolley', 'decisivebolt', 'doubleironbash', 'dragondarts', 'dragontail', 'drainingkiss', 'dualdivide', 'endeavor', 'effigybreak', 'facade', 'falseremedy', 'firefang', 'flipturn', 'flowertrick', 'freezedry', 'frustration', 'geargrind', 'gigadrain', 'grassknot', 'gyroball', 'hauntedrequiem', 'iaislash', 'icefang', 'iceshard', 'iciclespear', 'infernalparade', 'knockoff', 'lastrespects', 'lowkick', 'lumencascade', 'machpunch', 'mortalspin', 'mysticalpower', 'naturesmadness', 'nightshade', 'noxiouspower', 'noxiouswave', 'nuzzle', 'pikapapow', 'phantasmalvoyage', 'populationbomb', 'pulsarspiral', 'psychocut', 'psyshieldbash', 'pursuit', 'quadrakick', 'quickattack', 'quillstorm', 'ragefist', 'rapidspin', 'return', 'rockblast', 'ruination', 'saltcure', 'scorchingsands', 'searingclaws', 'seismictoss', 'shadowclaw', 'shadowsneak', 'sizzlyslide', 'solarflare', 'solaroculus', 'steelskewer', 'stoneaxe', 'storedpower', 'stormthrow', 'suckerpunch', 'superfang', 'surgingstrikes', 'tachyoncutter', 'tailslap', 'tomahawkvolley', 'thicketoutgrowth', 'thunderclap', 'tribeam', 'tripleaxel', 'tripledive', 'twinbeam', 'twincross', 'uturn', 'usurpingcleave', 'vacuumwave', 'veeveevolley', 'voltswitch', 'viralrestrain', 'watershuriken', 'weatherball', 'whiskaway', 'wretchedstab',
